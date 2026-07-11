@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* Calypso / celeste — color primario de marca */
+  --color-calypso-50: #eef8fa;
+  --color-calypso-100: #d5eef2;
+  --color-calypso-200: #aedde6;
+  --color-calypso-300: #7ac6d5;
+  --color-calypso-400: #45a8bd;
+  --color-calypso-500: #2b8ba2;
+  --color-calypso-600: #237087;
+  --color-calypso-700: #205b6e;
+  --color-calypso-800: #1f4a5a;
+  --color-calypso-900: #1c3f4d;
+
+  /* Rosados — acento suave y acento fuerte */
+  --color-blush-50: #fdf3f6;
+  --color-blush-100: #fbe6ed;
+  --color-blush-200: #f7ceda;
+  --color-blush-300: #f1abc0;
+  --color-blush-400: #e87c9c;
+  --color-blush-500: #db4d7c;
+  --color-blush-600: #c22f61;
+  --color-blush-700: #a1204e;
+  --color-blush-800: #841c42;
+  --color-blush-900: #701a3a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-calypso-50);
+  color: var(--color-calypso-900);
+  -webkit-font-smoothing: antialiased;
+}
