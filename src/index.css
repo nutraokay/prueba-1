@@ -1,31 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Quicksand", "Nunito", system-ui, "Segoe UI", Roboto, sans-serif;
 
-  /* Calypso / celeste — color primario de marca */
-  --color-calypso-50: #eef8fa;
-  --color-calypso-100: #d5eef2;
-  --color-calypso-200: #aedde6;
-  --color-calypso-300: #7ac6d5;
-  --color-calypso-400: #45a8bd;
-  --color-calypso-500: #2b8ba2;
-  --color-calypso-600: #237087;
-  --color-calypso-700: #205b6e;
-  --color-calypso-800: #1f4a5a;
-  --color-calypso-900: #1c3f4d;
+  /* Verde eucalipto — color primario, sensaciones positivas */
+  --color-eucalipto-50: #f2f8f5;
+  --color-eucalipto-100: #e1efe7;
+  --color-eucalipto-200: #c3dfd0;
+  --color-eucalipto-300: #9ecab3;
+  --color-eucalipto-400: #6fa98b;
+  --color-eucalipto-500: #5c9b7a;
+  --color-eucalipto-600: #4a8267;
+  --color-eucalipto-700: #3d6b55;
+  --color-eucalipto-800: #335647;
+  --color-eucalipto-900: #2b483c;
 
-  /* Rosados — acento suave y acento fuerte */
-  --color-blush-50: #fdf3f6;
-  --color-blush-100: #fbe6ed;
-  --color-blush-200: #f7ceda;
-  --color-blush-300: #f1abc0;
-  --color-blush-400: #e87c9c;
-  --color-blush-500: #db4d7c;
-  --color-blush-600: #c22f61;
-  --color-blush-700: #a1204e;
-  --color-blush-800: #841c42;
-  --color-blush-900: #701a3a;
+  /* Celeste — color secundario, neutro/informativo */
+  --color-celeste-50: #f0fafc;
+  --color-celeste-100: #dcf3f7;
+  --color-celeste-200: #b9e7ef;
+  --color-celeste-300: #7fcddf;
+  --color-celeste-400: #5fbcd1;
+  --color-celeste-500: #3fa4bc;
+  --color-celeste-600: #2f8598;
+  --color-celeste-700: #29697a;
+  --color-celeste-800: #265763;
+  --color-celeste-900: #234854;
+
+  /* Rosado — acento, cravings */
+  --color-rosado-50: #fdf3f7;
+  --color-rosado-100: #fbe4ee;
+  --color-rosado-200: #f7c9dd;
+  --color-rosado-300: #f2a9c4;
+  --color-rosado-400: #e881a9;
+  --color-rosado-500: #d95f8c;
+  --color-rosado-600: #bd4471;
+  --color-rosado-700: #99365b;
+  --color-rosado-800: #7e2f4c;
+  --color-rosado-900: #6b2b42;
 }
 
 html,
@@ -36,7 +48,41 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-calypso-50);
-  color: var(--color-calypso-900);
+  background: linear-gradient(180deg, var(--color-celeste-50) 0%, var(--color-eucalipto-50) 100%);
+  background-attachment: fixed;
+  color: var(--color-eucalipto-900);
   -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-eucalipto-200) transparent;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.22s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
 }
