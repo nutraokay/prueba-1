@@ -1,21 +1,28 @@
-# SeguriChef — Demo
+# Mi registro diario — Piloto
 
-Demo clickeable de un SaaS multi-tenant de seguridad alimentaria para restaurantes en Chile.
+Aplicación web personal, de un solo usuario, para acompañar el proceso de
+dejar de consumir marihuana registrando sensaciones (positivas y cravings)
+hora a hora, y para ir viendo patrones a lo largo de las semanas.
 
-## Alcance de esta demo
+## Funcionalidad de este piloto
 
-- **Dashboard** con navegación a los 6 módulos del producto (estructura visual).
-- **Control de Temperatura** — único módulo 100% funcional:
-  - Formulario de registro (equipo, temperatura, turno, hora automática).
-  - Gráfico de línea de tiempo por equipo (Recharts), con banda de rango seguro.
-  - Alerta visual cuando hay 3 o más lecturas consecutivas fuera de rango.
-  - Datos de ejemplo precargados (persisten en `localStorage` del navegador).
-- Los otros 5 módulos (Higiene del personal, Limpieza y desinfección, Control de
-  plagas, Mantención de equipos, Capacitación) se muestran como pantallas
-  "Próximamente".
+- **Calendario mensual** navegable, con un punto de color por día que resume
+  el balance (más calma, más cravings, o mixto).
+- **Registro rápido** (botón "+" flotante, o desde el detalle de un día):
+  elegís entre "sensación positiva" o "craving", intensidad, hora (automática
+  y editable), texto libre y contexto opcional.
+- **Detalle diario**: todas las entradas de un día, ordenadas por hora,
+  editables y eliminables con un toque.
+- **Resumen semanal**: conteo de positivas vs. cravings, intensidad
+  promedio, franja horaria con más cravings.
+- **Tendencia** de las últimas 8 semanas (gráfico).
+- **Ranking de estrategias** para resolver cravings, ordenado por qué tan
+  seguido funcionaron.
+- **Muro de logros**: las sensaciones positivas más intensas registradas.
+- **Exportar** todos los datos a JSON o CSV para respaldo externo.
 
-No incluye: autenticación real, base de datos persistente, multi-tenant, ni
-fotos reales.
+Los datos se guardan solo en `localStorage` del navegador — no hay backend,
+login ni sincronización en la nube.
 
 ## Correr localmente
 
@@ -28,4 +35,4 @@ Luego abre `http://localhost:5173`.
 
 ## Stack
 
-Vite + React + TypeScript + Tailwind CSS v4 + Recharts + React Router.
+Vite + React + TypeScript + Tailwind CSS v4 + Recharts.
