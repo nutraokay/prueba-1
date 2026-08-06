@@ -6,9 +6,18 @@ export function estaFueraDeRango(equipo: Equipo, temperatura: number): boolean {
   return temperatura < equipo.tempMin || temperatura > equipo.tempMax;
 }
 
-export function conEstado(equipo: Equipo, registros: RegistroTemperatura[]): RegistroConEstado[] {
+/**
+ * Historial de un equipo, opcionalmente acotado a una sede (necesario en la
+ * vista admin: el mismo `equipoId` existe físicamente en cada sede, así que
+ * sin filtrar por sede se mezclarían lecturas de refrigeradores distintos).
+ */
+export function conEstado(
+  equipo: Equipo,
+  registros: RegistroTemperatura[],
+  sede?: string,
+): RegistroConEstado[] {
   return registros
-    .filter((r) => r.equipoId === equipo.id)
+    .filter((r) => r.equipoId === equipo.id && (sede === undefined || r.sede === sede))
     .sort((a, b) => a.timestamp.localeCompare(b.timestamp))
     .map((r) => ({ ...r, fueraDeRango: estaFueraDeRango(equipo, r.temperatura) }));
 }

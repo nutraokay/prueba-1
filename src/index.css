@@ -3,29 +3,32 @@
 @theme {
   --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
 
-  /* Calypso / celeste — color primario de marca */
-  --color-calypso-50: #eef8fa;
-  --color-calypso-100: #d5eef2;
-  --color-calypso-200: #aedde6;
-  --color-calypso-300: #7ac6d5;
-  --color-calypso-400: #45a8bd;
-  --color-calypso-500: #2b8ba2;
-  --color-calypso-600: #237087;
-  --color-calypso-700: #205b6e;
-  --color-calypso-800: #1f4a5a;
-  --color-calypso-900: #1c3f4d;
+  /* "calypso" — morado lavanda, color primario de marca (nombre de token
+     heredado de la v1 celeste/rosa; no se renombró por no ser prioritario) */
+  --color-calypso-50: #f7f5fb;
+  --color-calypso-100: #eee7f7;
+  --color-calypso-200: #ddd0ef;
+  --color-calypso-300: #c3ade2;
+  --color-calypso-400: #a686d0;
+  --color-calypso-500: #8965b8;
+  --color-calypso-600: #714f9c;
+  --color-calypso-700: #5c407e;
+  --color-calypso-800: #4a3464;
+  --color-calypso-900: #3d2c52;
 
-  /* Rosados — acento suave y acento fuerte */
-  --color-blush-50: #fdf3f6;
-  --color-blush-100: #fbe6ed;
-  --color-blush-200: #f7ceda;
-  --color-blush-300: #f1abc0;
-  --color-blush-400: #e87c9c;
-  --color-blush-500: #db4d7c;
-  --color-blush-600: #c22f61;
-  --color-blush-700: #a1204e;
-  --color-blush-800: #841c42;
-  --color-blush-900: #701a3a;
+  /* "blush" — mostaza suave, color de acento (highlights, badges e
+     indicadores positivos). Las alertas de temperatura usan `rose-*`
+     de Tailwind aparte, para no mezclar "acento" con "peligro". */
+  --color-blush-50: #fdf9ee;
+  --color-blush-100: #faeecb;
+  --color-blush-200: #f3da93;
+  --color-blush-300: #e9c268;
+  --color-blush-400: #dcaa45;
+  --color-blush-500: #c68f2f;
+  --color-blush-600: #a8741f;
+  --color-blush-700: #86591b;
+  --color-blush-800: #6c481c;
+  --color-blush-900: #5a3c1c;
 }
 
 html,

@@ -2,26 +2,39 @@ import { Link } from "react-router-dom";
 import { TopBar } from "../components/TopBar";
 import { MODULOS } from "../data/modules";
 import { EQUIPOS } from "../data/equipos";
+import { SEDES } from "../data/sedes";
 import { useTemperatureReadings } from "../hooks/useTemperatureReadings";
 import { conEstado, estadoDeEquipo } from "../lib/temperatureLogic";
+import { useAuth } from "../context/AuthContext";
 
 export function Dashboard() {
+  const { perfil } = useAuth();
   const { registros } = useTemperatureReadings();
+  const esAdmin = perfil?.role === "admin";
 
-  const estadosEquipos = EQUIPOS.map((equipo) => ({
+  // El admin ve las 3 sedes juntas: cada combinación equipo × sede es un
+  // refrigerador físico distinto, así que se evalúan por separado y no se
+  // mezclan (evita que una sede "buena" tape una alerta de otra sede).
+  const combinaciones = esAdmin
+    ? EQUIPOS.flatMap((equipo) => SEDES.map((sede) => ({ equipo, sede })))
+    : EQUIPOS.map((equipo) => ({ equipo, sede: perfil?.sede ?? undefined }));
+
+  const estadosEquipos = combinaciones.map(({ equipo, sede }) => ({
     equipo,
-    estado: estadoDeEquipo(conEstado(equipo, registros)),
+    sede,
+    estado: estadoDeEquipo(conEstado(equipo, registros, sede)),
   }));
   const enAlerta = estadosEquipos.filter((e) => e.estado === "alerta").length;
   const enAtencion = estadosEquipos.filter((e) => e.estado === "atencion").length;
   const registrosHoy = registros.filter(
     (r) => new Date(r.timestamp).toDateString() === new Date().toDateString(),
   ).length;
+  const saludo = esAdmin ? "Hola, Administrador 👋" : `Hola, ${perfil?.sede} 👋`;
 
   return (
     <div className="flex h-full flex-col">
       <TopBar
-        titulo="Hola, Restaurante Central 👋"
+        titulo={saludo}
         subtitulo="Resumen del cumplimiento sanitario de hoy"
       />
 
@@ -29,9 +42,9 @@ export function Dashboard() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <ResumenCard
             label="Equipos monitoreados"
-            valor={String(EQUIPOS.length)}
+            valor={String(combinaciones.length)}
             tono="calypso"
-            detalle="Refrigeradores y congeladores"
+            detalle={esAdmin ? "En las 3 sedes" : "Refrigeradores y congeladores"}
           />
           <ResumenCard
             label="Registros de hoy"
@@ -97,7 +110,7 @@ function ResumenCard({
 }) {
   const tonos = {
     calypso: "text-calypso-700",
-    alerta: "text-blush-600",
+    alerta: "text-rose-600",
     ok: "text-calypso-700",
   } as const;
 
@@ -134,7 +147,7 @@ function ModuloCard({
             {nombre}
           </h3>
           {badge && (
-            <span className="rounded-full bg-blush-500 px-2 py-0.5 text-[10px] font-semibold text-white">
+            <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white">
               {badge}
             </span>
           )}

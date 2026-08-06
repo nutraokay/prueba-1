@@ -18,6 +18,7 @@ export interface RegistroTemperatura {
   turno: Turno;
   timestamp: string; // ISO
   responsable: string;
+  sede: string;
 }
 
 export interface RegistroConEstado extends RegistroTemperatura {

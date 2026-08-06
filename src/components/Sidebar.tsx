@@ -1,15 +1,30 @@
 import { NavLink } from "react-router-dom";
 import { MODULOS } from "../data/modules";
+import { useAuth } from "../context/AuthContext";
+
+function iniciales(texto: string) {
+  return texto
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
+}
 
 export function Sidebar() {
+  const { perfil, user, cerrarSesion } = useAuth();
+  const esAdmin = perfil?.role === "admin";
+  const nombreCuenta = esAdmin ? "Administrador" : (perfil?.sede ?? "Sede");
+  const subtitulo = esAdmin ? "Todas las sedes" : user?.email;
+
   return (
     <aside className="flex h-full w-72 shrink-0 flex-col border-r border-calypso-100 bg-white">
       <div className="flex items-center gap-3 px-6 py-6">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-calypso-600 text-lg font-bold text-white">
-          S
+          E
         </div>
         <div>
-          <p className="text-base font-semibold text-calypso-900">SeguriChef</p>
+          <p className="text-base font-semibold text-calypso-900">EnNormaHoy</p>
           <p className="text-xs text-calypso-500">Panel del restaurante</p>
         </div>
       </div>
@@ -65,14 +80,20 @@ export function Sidebar() {
 
       <div className="border-t border-calypso-100 px-6 py-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blush-200 text-sm font-semibold text-blush-700">
-            RC
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush-200 text-sm font-semibold text-blush-700">
+            {iniciales(nombreCuenta) || "?"}
           </div>
-          <div>
-            <p className="text-sm font-medium text-calypso-900">Restaurante Central</p>
-            <p className="text-xs text-calypso-500">Plan Mensual</p>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-calypso-900">{nombreCuenta}</p>
+            <p className="truncate text-xs text-calypso-500">{subtitulo}</p>
           </div>
         </div>
+        <button
+          onClick={() => void cerrarSesion()}
+          className="mt-3 w-full rounded-lg border border-calypso-200 py-1.5 text-xs font-medium text-calypso-600 transition-colors hover:bg-calypso-50"
+        >
+          Cerrar sesión
+        </button>
       </div>
     </aside>
   );

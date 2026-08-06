@@ -3,9 +3,14 @@ import { Sidebar } from "./components/Sidebar";
 import { Dashboard } from "./pages/Dashboard";
 import { TemperatureControl } from "./pages/TemperatureControl";
 import { Placeholder } from "./pages/Placeholder";
+import { Login } from "./pages/Login";
+import { ConfiguracionPendiente } from "./components/ConfiguracionPendiente";
+import { PantallaCargando } from "./components/PantallaCargando";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import { supabaseConfigurado } from "./lib/supabaseClient";
 import { MODULOS } from "./data/modules";
 
-function App() {
+function AppShell() {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-calypso-50">
       <Sidebar />
@@ -23,6 +28,37 @@ function App() {
         </Routes>
       </main>
     </div>
+  );
+}
+
+function AuthGate() {
+  const { session, perfil, cargando, errorPerfil } = useAuth();
+
+  if (!session) return <Login />;
+  if (cargando) return <PantallaCargando />;
+
+  if (errorPerfil) {
+    return (
+      <div className="flex h-screen w-screen items-center justify-center bg-calypso-50 px-4">
+        <p className="max-w-sm rounded-2xl border border-rose-200 bg-white p-6 text-center text-sm text-rose-700 shadow-sm">
+          {errorPerfil}
+        </p>
+      </div>
+    );
+  }
+
+  if (!perfil) return <PantallaCargando />;
+
+  return <AppShell />;
+}
+
+function App() {
+  if (!supabaseConfigurado) return <ConfiguracionPendiente />;
+
+  return (
+    <AuthProvider>
+      <AuthGate />
+    </AuthProvider>
   );
 }
 
