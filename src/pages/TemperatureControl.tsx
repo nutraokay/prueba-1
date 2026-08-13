@@ -107,7 +107,7 @@ export function TemperatureControl() {
         subtitulo="Refrigeradores y congeladores · registro y monitoreo"
       />
 
-      <div className="flex-1 overflow-y-auto p-8">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
         {esAdmin && (
           <div className="mb-6 flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-calypso-400">
@@ -185,7 +185,7 @@ export function TemperatureControl() {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white">
               !
             </span>
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold text-rose-700">
                 Alerta: temperatura sostenida fuera de rango en {equipo.nombre}
               </p>

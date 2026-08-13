@@ -5,7 +5,7 @@ export function Placeholder({ modulo }: { modulo: ModuloConfig }) {
   return (
     <div className="flex h-full flex-col">
       <TopBar titulo={modulo.nombre} subtitulo={modulo.descripcion} />
-      <div className="flex flex-1 items-center justify-center p-8">
+      <div className="flex flex-1 items-center justify-center p-4 sm:p-8">
         <div className="flex max-w-md flex-col items-center gap-4 rounded-2xl border border-dashed border-calypso-200 bg-white px-10 py-14 text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-calypso-50 text-calypso-500">
             <span className="scale-150">{modulo.icono}</span>
