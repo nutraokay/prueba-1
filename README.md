@@ -8,6 +8,8 @@ en Supabase. Piloto para 3 sedes + 1 cuenta administradora.
 - **Dashboard** con navegación a los 6 módulos del producto (5 son pantallas
   "Próximamente").
 - **Control de Temperatura** — único módulo 100% funcional, conectado a Supabase:
+  - Cada sede administra su propio catálogo de refrigeradores/congeladores
+    (crear, editar, archivar) — no hay equipos predeterminados en el código.
   - Formulario de registro (equipo, temperatura, turno, hora automática).
   - Gráfico de historial por equipo (Recharts), con banda de rango seguro.
   - Alerta visual cuando hay 3 o más lecturas consecutivas fuera de rango.
@@ -28,11 +30,14 @@ sedes reales, no un producto final.
    [`supabase/schema.sql`](./supabase/schema.sql). Crea las tablas
    `profiles` y `registros_temperatura`, sus políticas de seguridad (RLS) y
    dos funciones de apoyo.
-3. En **Authentication → Users → Add user**, crea las 4 cuentas (marca
+3. Corre también [`supabase/002_equipos.sql`](./supabase/002_equipos.sql) —
+   agrega la tabla `equipos` (el catálogo de refrigeradores/congeladores que
+   cada sede administra desde la app).
+4. En **Authentication → Users → Add user**, crea las 4 cuentas (marca
    "Auto Confirm User" para que puedan entrar sin verificar el correo):
    - `sede1@...`, `sede2@...`, `sede3@...` (una por sede)
    - `admin@...` (tu cuenta)
-4. Por cada usuario creado, copia su **User UID** y en el SQL Editor corre
+5. Por cada usuario creado, copia su **User UID** y en el SQL Editor corre
    (reemplazando los UID):
    ```sql
    insert into public.profiles (id, sede, role) values
@@ -43,7 +48,7 @@ sedes reales, no un producto final.
    ```
    Los nombres `'Sede 1'`, `'Sede 2'`, `'Sede 3'` deben coincidir con
    `src/data/sedes.ts` si los cambias.
-5. En **Project Settings → API**, copia la **Project URL** y la **anon public
+6. En **Project Settings → API**, copia la **Project URL** y la **anon public
    key**.
 
 ## Correr localmente

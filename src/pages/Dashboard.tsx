@@ -1,28 +1,24 @@
 import { Link } from "react-router-dom";
 import { TopBar } from "../components/TopBar";
 import { MODULOS } from "../data/modules";
-import { EQUIPOS } from "../data/equipos";
-import { SEDES } from "../data/sedes";
 import { useTemperatureReadings } from "../hooks/useTemperatureReadings";
+import { useEquipos } from "../hooks/useEquipos";
 import { conEstado, estadoDeEquipo } from "../lib/temperatureLogic";
 import { useAuth } from "../context/AuthContext";
 
 export function Dashboard() {
   const { perfil } = useAuth();
   const { registros } = useTemperatureReadings();
+  const { equipos } = useEquipos();
   const esAdmin = perfil?.role === "admin";
 
-  // El admin ve las 3 sedes juntas: cada combinación equipo × sede es un
-  // refrigerador físico distinto, así que se evalúan por separado y no se
-  // mezclan (evita que una sede "buena" tape una alerta de otra sede).
-  const combinaciones = esAdmin
-    ? EQUIPOS.flatMap((equipo) => SEDES.map((sede) => ({ equipo, sede })))
-    : EQUIPOS.map((equipo) => ({ equipo, sede: perfil?.sede ?? undefined }));
-
-  const estadosEquipos = combinaciones.map(({ equipo, sede }) => ({
+  // Cada fila de `equipos` ya trae su propia sede (RLS: una cuenta de sede
+  // solo ve las suyas; el admin ve las de las 3 juntas), así que no hace
+  // falta cruzar un catálogo fijo con la lista de sedes como antes.
+  const estadosEquipos = equipos.map((equipo) => ({
     equipo,
-    sede,
-    estado: estadoDeEquipo(conEstado(equipo, registros, sede)),
+    sede: equipo.sede,
+    estado: estadoDeEquipo(conEstado(equipo, registros, equipo.sede)),
   }));
   const enAlerta = estadosEquipos.filter((e) => e.estado === "alerta").length;
   const enAtencion = estadosEquipos.filter((e) => e.estado === "atencion").length;
@@ -42,7 +38,7 @@ export function Dashboard() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <ResumenCard
             label="Equipos monitoreados"
-            valor={String(combinaciones.length)}
+            valor={String(equipos.length)}
             tono="calypso"
             detalle={esAdmin ? "En las 3 sedes" : "Refrigeradores y congeladores"}
           />

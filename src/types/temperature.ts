@@ -4,12 +4,16 @@ export type TipoEquipo = "Refrigerador" | "Congelador";
 
 export interface Equipo {
   id: string;
+  sede: string;
   nombre: string;
   tipo: TipoEquipo;
   ubicacion: string;
   tempMin: number;
   tempMax: number;
+  archivado: boolean;
 }
+
+export type DatosEquipo = Pick<Equipo, "nombre" | "tipo" | "ubicacion" | "tempMin" | "tempMax">;
 
 export interface RegistroTemperatura {
   id: string;
